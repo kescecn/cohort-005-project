@@ -136,7 +136,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <FeaturedCourses courses={featuredCourses} />
       </main>
 
-      <LandingFooter />
+      <LandingFooter signedIn={currentUser !== null} />
 
       <DevUI
         users={users}

@@ -191,7 +191,7 @@ function CourseCard({ course }: { course: LandingCourse }) {
   );
 }
 
-export function LandingFooter() {
+export function LandingFooter({ signedIn }: { signedIn: boolean }) {
   return (
     <footer className="border-t border-border py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
@@ -203,12 +203,20 @@ export function LandingFooter() {
           <Link to="/courses" className="hover:text-foreground">
             Courses
           </Link>
-          <Link to="/login" className="hover:text-foreground">
-            Log in
-          </Link>
-          <Link to="/signup" className="hover:text-foreground">
-            Sign up
-          </Link>
+          {signedIn ? (
+            <Link to="/dashboard" className="hover:text-foreground">
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link to="/login" className="hover:text-foreground">
+                Log in
+              </Link>
+              <Link to="/signup" className="hover:text-foreground">
+                Sign up
+              </Link>
+            </>
+          )}
         </nav>
       </div>
     </footer>
