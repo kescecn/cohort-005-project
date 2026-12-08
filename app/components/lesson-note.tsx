@@ -18,11 +18,13 @@ export function LessonNote({
 }) {
   const fetcher = useFetcher<{ ok: boolean; error?: string }>();
   const [body, setBody] = useState(note?.body ?? "");
+  const [submitted, setSubmitted] = useState(body);
+  const error = fetcher.data?.error;
   const draft = describeNoteDraft({
     draft: body,
     savedBody: note?.body ?? null,
     saving: fetcher.state !== "idle",
-    error: fetcher.data?.error,
+    failedSave: error ? { error, draft: submitted } : undefined,
   });
 
   return (
@@ -39,7 +41,11 @@ export function LessonNote({
           </span>
         </div>
 
-        <fetcher.Form method="post" className="space-y-2">
+        <fetcher.Form
+          method="post"
+          className="space-y-2"
+          onSubmit={() => setSubmitted(body)}
+        >
           <input type="hidden" name="intent" value="save-note" />
           <Textarea
             name="body"

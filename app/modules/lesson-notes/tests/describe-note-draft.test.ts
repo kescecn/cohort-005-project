@@ -110,10 +110,20 @@ describe("describeNoteDraft", () => {
       ...idle,
       draft: "Generics!",
       savedBody: null,
-      error: "Nope",
+      failedSave: { error: "Nope", draft: "Generics!" },
     });
     expect(draft.status).toEqual({ kind: "error", message: "Nope" });
     expect(draft.canSave).toBe(true);
+  });
+
+  it("drops the error once the Student edits the text that failed", () => {
+    const draft = describeNoteDraft({
+      ...idle,
+      draft: "Generics?",
+      savedBody: null,
+      failedSave: { error: "Nope", draft: "Generics!" },
+    });
+    expect(draft.status).toEqual({ kind: "unsaved" });
   });
 
   it("puts saving ahead of an old error", () => {
@@ -121,7 +131,7 @@ describe("describeNoteDraft", () => {
       draft: "Generics!",
       savedBody: null,
       saving: true,
-      error: "Nope",
+      failedSave: { error: "Nope", draft: "Generics!" },
     });
     expect(draft.status).toEqual({ kind: "saving" });
   });

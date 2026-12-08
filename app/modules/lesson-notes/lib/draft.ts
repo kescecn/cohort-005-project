@@ -6,8 +6,8 @@ export type NoteDraftInput = {
   /** The body last saved, or null when the Student has no Note yet. */
   savedBody: string | null;
   saving: boolean;
-  /** The error the last save came back with, if it failed. */
-  error?: string;
+  /** The last failed save: its error and the text it tried to save. */
+  failedSave?: { error: string; draft: string };
 };
 
 export type NoteDraftStatus =
@@ -30,7 +30,7 @@ export function describeDraft({
   draft,
   savedBody,
   saving,
-  error,
+  failedSave,
 }: NoteDraftInput): NoteDraft {
   // The server trims before it checks the length and stores the body, so the
   // counter and "unsaved" have to compare the same trimmed text.
@@ -39,6 +39,8 @@ export function describeDraft({
   const tooLong = length > MAX_NOTE_LENGTH;
   const empty = length === 0;
   const unchanged = savedBody !== null && trimmed === savedBody;
+  // An error describes the text that failed, so editing that text clears it.
+  const error = failedSave?.draft === draft ? failedSave.error : undefined;
 
   return {
     length,
